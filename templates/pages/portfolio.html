@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Trader Dashboard · TRADR{% endblock %}
+
+{% block content %}
+  <main>
+    <header>
+      <h1>Your Portfolio</h1>
+      <p>Showcase your best work and build trust with potential clients. Highlight completed projects and let your craftsmanship speak for itself.</p>
+      <a href="#" id="ctaAddProject" class="btn primary">
+        + Add New Project
+      </a>
+
+    </header>
+
+    <section aria-labelledby="projects">
+    <h2>Completed Projects</h2>
+    <ul>
+      <li>
+        <article>
+          <h3>Example Project Title</h3>
+          <p>A short description of what was done, materials used, or client location.</p>
+        </article>
+      </li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="reviews">
+    <h2>Client Reviews</h2>
+    <ul>
+      <li>
+        <blockquote>
+          <p>“Fantastic job — punctual, clean work, and great attention to detail.”</p>
+          <footer>— Jane Doe, Glasgow</footer>
+        </blockquote>
+      </li>
+      <!-- Repeat for more reviews -->
+    </ul>
+  </section>
+
+{% endblock %}

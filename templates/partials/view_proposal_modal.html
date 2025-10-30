@@ -1,0 +1,50 @@
+<dialog id="addProposalDialog" aria-labelledby="addProposal-title" aria-describedby="addProposal-desc">
+  <form id="addProposalForm" method="post" enctype="multipart/form-data">
+    {% if csrf_token %}
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    {% endif %}
+
+    <!-- Optional hidden IDs to bind this proposal -->
+    <input type="hidden" id="proposalJobId" name="job_id" value="{{ job_id | default('') }}">
+    <input type="hidden" id="proposalTraderId" name="trader_id" value="{{ trader_id | default('') }}">
+
+    <header>
+      <h2 id="addProposal-title">Submit Proposal</h2>
+      <p id="addProposal-desc" class="muted">
+        Provide your quote and details for this job. The client will review and respond.
+      </p>
+      <button type="button" class="close" aria-label="Close" id="closeAddProposalHeader">✕</button>
+    </header>
+
+    <fieldset>
+      <label for="proposalTitle">Proposal Title</label>
+      <input id="proposalTitle" name="title" type="text" required>
+      <small class="error" id="errProposalTitle" hidden>Title is required</small>
+
+      <label for="proposalDescription">Description</label>
+      <textarea id="proposalDescription" name="description" rows="4" required></textarea>
+
+      <label for="proposalQuote">Quoted Price (£)</label>
+      <input id="proposalQuote" name="quote" type="number" min="0" step="0.01" inputmode="decimal" required>
+
+      <label for="proposalStartDate">Proposed Start Date</label>
+      <input id="proposalStartDate" name="start_date" type="date" required>
+
+      <label for="proposalEvidence">Attachment (optional)</label>
+      <input id="proposalEvidence" name="attachment" type="file" accept="image/*,application/pdf">
+
+      <label for="proposalValidity">Quote Validity</label>
+      <select id="proposalValidity" name="validity" required>
+        <option value="" selected disabled>Select validity</option>
+        <option value="7_days">7 days</option>
+        <option value="14_days">14 days</option>
+        <option value="30_days">30 days</option>
+      </select>
+    </fieldset>
+
+    <p class="actions">
+      <button type="button" class="btn ghost" id="cancelAddProposal">Cancel</button>
+      <button type="submit" class="btn primary" id="ctaAddProposalFinal">Submit Proposal</button>
+    </p>
+  </form>
+</dialog>

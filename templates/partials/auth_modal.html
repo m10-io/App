@@ -1,0 +1,54 @@
+<dialog id="loginDialog" aria-labelledby="loginTitle">
+  <header>
+    <h2 id="loginTitle">Log in</h2>
+    <p class="muted">Find your TRADR now</p>
+    <button type="button" class="close" id="closeLogin" aria-label="Close">×</button>
+  </header>
+
+  <form id="loginForm" method="dialog">
+    <label for="loginEmail">Email</label>
+    <input id="loginEmail" type="email" autocomplete="email" required>
+
+    <label for="loginPassword">Password</label>
+    <input id="loginPassword" type="password" autocomplete="current-password" required>
+
+    <menu>
+      <button type="button" class="btn-ghost" id="cancelLogin">Cancel</button>
+      <button type="submit" class="btn-primary">Log in</button>
+    </menu>
+
+    <p class="muted">
+      No account?
+      <a href="#" id="switchToSignup">Create one</a>
+    </p>
+  </form>
+</dialog>
+
+<dialog id="signupDialog" aria-labelledby="signupTitle">
+  <header>
+    <h2 id="signupTitle">Create your account</h2>
+    <p class="muted">Start Your TRADR journey today</p>
+    <button type="button" class="close" id="closeSignup" aria-label="Close">×</button>
+  </header>
+
+  <form id="signupForm" method="dialog">
+    <label for="signupName">Full name</label>
+    <input id="signupName" type="text" autocomplete="name" required>
+
+    <label for="signupEmail">Email</label>
+    <input id="signupEmail" type="email" autocomplete="email" required>
+
+    <label for="signupPassword">Password</label>
+    <input id="signupPassword" type="password" autocomplete="new-password" minlength="8" required>
+
+    <menu>
+      <button type="button" class="btn-ghost" id="cancelSignup">Cancel</button>
+      <button type="submit" class="btn-primary">Sign up</button>
+    </menu>
+
+    <p class="muted">
+      Already have an account?
+      <a href="#" id="switchToLogin">Log in</a>
+    </p>
+  </form>
+</dialog>

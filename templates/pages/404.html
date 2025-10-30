@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}404 Not Found · TRADR{% endblock %}
+
+{% block content %}
+<header>
+    <h2 id="errorTitle">404 — Page Not Found</h2>
+    <p id="errorMessage">
+      Looks like this page doesn’t exist or has been moved.
+    </p>
+  </header>
+
+  <nav aria-label="Error actions">
+    <a id="ctaGoHome" href="{{ url_for('index') }}" class="btn primary">Go Back Home</a>
+  </nav>
+
+  <section id="error-hints" aria-label="Helpful links">
+    <p class="muted">
+      You can also visit:
+    </p>
+    <ul>
+      <li><a id="navClient" href="{{ url_for('client') }}">Client Dashboard</a></li>
+      <li><a id="navTrader" href="{{ url_for('trader') }}">Trader Dashboard</a></li>
+      <li><a id="navPortfolio" href="{{ url_for('portfolio') }}">Portfolio</a></li>
+      <li><a id="navPayments" href="{{ url_for('payments') }}">Payments</a></li>
+    </ul>
+  </section>
+{% endblock %}

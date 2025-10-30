@@ -1,0 +1,58 @@
+<!-- Edit Profile Modal -->
+<dialog id="editProfileDialog" aria-labelledby="editProfile-title" aria-describedby="editProfile-desc">
+  <form id="editProfileForm" method="post">
+    {% if csrf_token %}<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">{% endif %}
+    {% if trader %}<input type="hidden" name="trader_id" value="{{ trader.id }}">{% endif %}
+
+    <header>
+      <h2 id="editProfile-title">Edit Your Profile</h2>
+      <p id="editProfile-desc" class="muted">Update your details so clients know who you are and how to reach you.</p>
+      <button type="button" aria-label="Close" class="close" id="closeEditProfileHeader">×</button>
+    </header>
+
+    <fieldset aria-label="Basic information">
+      <label for="firstName">First Name</label>
+      <input id="firstName" name="first_name" type="text" required
+             value="{{ trader.first_name if trader else '' }}">
+      <small class="error" id="errFirstName" hidden>First Name is Required</small>
+
+      <label for="lastName">Last Name</label>
+      <input id="lastName" name="last_name" type="text" required
+             value="{{ trader.last_name if trader else '' }}">
+
+      <label for="email">Email Address</label>
+      <input id="email" name="email" type="email" autocomplete="email" required
+             value="{{ trader.email if trader else '' }}">
+
+      <label for="phone">Phone Number</label>
+      <input id="phone" name="phone" type="tel" autocomplete="tel"
+             value="{{ trader.phone if trader else '' }}">
+
+      <label for="tradeType">Trade Type</label>
+      <input id="tradeType" name="trade_type" list="tradeOptions"
+             value="{{ trader.trade_type if trader else '' }}">
+      <datalist id="tradeOptions">
+        <option value="Electrician">
+        <option value="Plumber">
+        <option value="Joiner">
+        <option value="Roofer">
+        <option value="Painter &amp; Decorator">
+        <option value="Gardener">
+      </datalist>
+
+      <label for="bio">Bio</label>
+      <textarea id="bio" name="bio" rows="4"
+        placeholder="Tell clients about your experience, certifications, and specialties.">{{ trader.bio if trader else '' }}</textarea>
+
+      <label for="address">Location Address</label>
+      <input id="address" name="address" autocomplete="street-address"
+             value="{{ trader.address if trader else '' }}">
+    </fieldset>
+
+    <p class="actions">
+      <button class="btn primary" type="submit" id="ctaSaveProfile">Save Profile</button>
+      <button class="btn ghost" type="button"
+              >Cancel</button>
+    </p>
+  </form>
+</dialog>

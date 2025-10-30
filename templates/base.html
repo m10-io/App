@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="TRADR – Connecting clients with trusted tradespeople.">
+  <title>{% block title %}TRADR{% endblock %}</title>
+
+  <!--Icon In Browser------------------------------------------------------------------------------------------------>
+  <link rel="icon" href="{{ url_for('static', filename='img/Tradr.png') }}" type="image/x-icon">
+
+  <!--Link to CSS Styles ------------------------------------------------------------------------------------------------>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+</head>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/modal.css') }}">
+</head>
+
+<body>
+  <!--Header and Nav Bar------------------------------------------------------------------------------------------------>
+  <header id="site-header">
+    <nav id="primaryNavigation" aria-labelledby="siteLogo">
+      <h1 id="siteLogo" class="logo">
+        <a id="logoLink" href="{{ url_for('index') }}">TRADR</a>
+      </h1>
+
+      <ul>
+        <li><a id="navHome" href="{{ url_for('index') }}">Home</a></li>
+        <li><a id="navClient" href="{{ url_for('client') }}">Client Dashboard</a></li>
+        <li><a id="navTrader" href="{{ url_for('trader') }}">Trader Dashboard</a></li>
+        <li><a id= "navPortfolio" href="{{ url_for('portfolio') }}">Portfolio</a></li>
+        <li><a id= "navPayments" href="{{ url_for('payments') }}">Payments</a></li>
+        <li><a id= "navAdmin" href="{{ url_for('admin') }}">Admin</a></li>
+        <li><a id= "navLogin" href="#" >Log in</a></li>
+        <li><a id= "navSignup" href="#">Sign up</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <hr>
+
+  <main id= "content">
+    {% block content %}
+    {% endblock %}
+  </main>
+
+  <footer id= "siteFooter">
+    <p id="copyright">&lt;&lt;&lt; &copy; <a href="{{ url_for('home') }}">Michael McCarron</a> &gt;&gt;&gt;</p>
+    <p><a id="backToTop" href="#">Back to top</a></p>
+  </footer>
+
+  <!--Global Modals------------------------------------------------------------------------------------------------>
+  {% include 'partials/auth_modal.html' %}
+  {% include 'partials/post_job_modal.html' ignore missing %}
+  {% include 'partials/add_project_modal.html' ignore missing %}
+  {% include 'partials/edit_profile_modal.html' ignore missing %}
+  {% include 'partials/add_dispute_modal.html' ignore missing %}
+  {% include 'partials/edit_job_modal.html' ignore missing %}
+  {% include 'partials/view_proposal_modal.html' ignore missing %}
+
+  <!--Scripts------------------------------------------------------------------------------------------------>
+  <script src="{{ url_for('static', filename='js/main.js') }}" defer></script>
+  <script src="{{ url_for('static', filename='js/auth-modal.js') }}" defer></script>
+
+  {% block scripts %}{% endblock %}
+</body>
+</html>
+

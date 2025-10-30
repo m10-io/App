@@ -1,0 +1,44 @@
+<dialog id="addDisputeDialog" aria-labelledby="addDispute-title" aria-describedby="addDispute-desc">
+  <form id="addDisputeForm" method="post" enctype="multipart/form-data">
+    {% if csrf_token %}
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    {% endif %}
+
+    <header>
+      <h2 id="addDisputeTitle">Add New Dispute</h2>
+      <p id="addDisputeDesc" class="muted">
+        Report a user or issue to the TRADR admin team for review.
+      </p>
+      <button type="button" class="close" aria-label="Close" id="closeAddDisputeHeader">✕</button>
+    </header>
+
+    <fieldset>
+      <label for="disputeSubject">Dispute Subject</label>
+      <input id="disputeSubject" name="subject" type="text" required>
+      <small class="error" id="errDisputeSubject" hidden>Subject is required</small>
+
+      <label for="disputeDescription">Description</label>
+      <textarea id="disputeDescription" name="description" rows="4" required></textarea>
+
+      <label for="disputeEvidence">Upload Evidence (optional)</label>
+      <input id="disputeEvidence" name="evidence" type="file" accept="image/*,application/pdf">
+
+      <label for="disputeDate">Incident Date</label>
+      <input id="disputeDate" name="incident_date" type="date" required>
+
+      <label for="disputeType">Dispute Type</label>
+      <select id="disputeType" name="type" required>
+        <option value="" selected disabled>Select a type</option>
+        <option value="payment">Payment Issue</option>
+        <option value="service">Service Quality</option>
+        <option value="communication">Communication Issue</option>
+        <option value="other">Other</option>
+      </select>
+    </fieldset>
+
+    <p class="actions">
+      <button type="button" class="btn ghost" id="cancelAddDispute">Cancel</button>
+      <button type="submit" class="btn primary" id="ctaAddDisputeFinal">Submit Dispute</button>
+    </p>
+  </form>
+</dialog>

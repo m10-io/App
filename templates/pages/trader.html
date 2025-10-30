@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+{% block title %}Trader Dashboard · TRADR{% endblock %}
+
+{% block content %}
+  <main>
+    <header>
+      <h1>Trader Dashboard</h1>
+      <p>Manage your job offers, profile, and earnings all in one place</p>
+    </header>
+
+  <hr>
+
+  <section aria-labelledby="earnings">
+    <h2>Earnings Overview</h2>
+      <ul>
+        <li>
+         <article>
+          <h3>Total Earnings</h3>
+          <output>£0.00</output>
+         </article>
+        </li>
+         <article>
+          <h3>Completed Jobs</h3>
+          <output>0</output>
+         </article>
+        </li>
+         <article>
+          <h3>Average Ratings</h3>
+          <span>★</span>
+         </article>
+        </li>
+      </ul>
+  </section>
+  
+  <hr>
+
+  <section aria-labelledby="offers">
+    <header></header>
+      <h2>Job offers</h2>
+      <form action="#">
+        <label for="status">Filter by Status:</label>
+        <select name="status" id="status">
+          <option value="">All</option>
+          <option value="new">New</option>
+          <option value="accepted">Accepted</option>
+          <option value="completed">Completed</option>
+        </select>
+        <button type="submit" class="btn primary">Apply</button>
+      </form>
+    </header>
+
+    <ul class="offers">
+      <li class="offer">
+        <a href="#">
+          <section>
+            <h3>Kitchen Rewire</h3>
+            <small>Glasgow, 12 Oct 2026</small>
+          </section>
+          <mark data-status="new">New</mark>
+        </a>
+      </li>
+      <li class="offer">
+        <a href="#">
+          <section>
+            <h3>Fuse Box Upgrade</h3>
+            <small>Paisley, 08 Oct 2025</small>
+          </section>
+          <mark data-status="accepted">Accepted</mark>
+        </a>
+      </li>
+      <li class="offer">
+        <a href="#">
+          <section>
+            <h3>Lighting Install</h3>
+            <small>Edinburgh, 01 Oct 2025</small>
+          </section>
+          <mark data-status="completed">Completed</mark>
+        </a>
+      </li>
+    </ul>
+  </section>
+
+  <hr>
+
+  <section aria-labelledby="profile">
+    <header>
+     <h2>Profile Management</h2>
+     <button href="#" id="ctaEditProfile" class="btn primary">Edit Profile</button>
+    </header>
+
+    <ul>
+      <li>
+        <article>
+          <h3>Your Information</h3>
+          <dl>
+            <dt>Name:</dt><dd>—</dd>
+            <dt>Email:</dt><dd>—</dd>
+            <dt>Phone:</dt><dd>—</dd>
+            <dt>Trade Type:</dt><dd>—</dd>
+            <dt>Location:</dt><dd>Glasgow, Scotland</dd>
+          </dl>
+        </article>
+      </li>
+      <li>
+        <article>
+          <h3>Portfolio</h3>
+          <p class="muted">Showcase your completed work and attract more clients</p>
+          <p><a class="btn primary" href="#">Manage Portfolio</a></p>
+        </article>
+      </li>
+    </ul>
+  </section>
+ 
+ </main>
+{% endblock %}

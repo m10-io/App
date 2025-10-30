@@ -1,0 +1,221 @@
+{% extends "base.html" %}
+{% block title %}Trader Dashboard · TRADR{% endblock %}
+
+{% block content %}
+  <main>
+    <header>
+      <h1>Admin Dashboard</h1>
+      <p>Manage platform operations, verify traders and adjust system settings</p>
+    </header>
+
+    <section aria-labelledby="filters">
+      <header>
+      <h2>Trader Verification</h2>
+      <article>
+      </header>
+        <form class="filter" action="" method="get">
+          <fieldset>
+            <legend>Filters</legend>
+
+            <label for="status">Trader status</label>
+            <select id="status" name="status">
+              <option value="">All Statuses</option>
+              <option value="verified">Verified</option>
+              <option value="unverified">Unverified</option>
+            </select>
+
+            <button type="submit" class="btn primary">Apply</button>
+          </fieldset>
+        </form>
+      </article>
+
+      <section aria-labelledby="manage-verify">
+        <header>
+          <h3 id="manage-verify">Manage Trader Verification</h3>
+          <p>Approve or revoke verification for individual traders.</p>
+        </header>
+         <ul class="traders">
+          {% for t in traders %}
+          <li>
+            <article class="card trader">
+              <header>
+                <h4>{{ t.trade_type or t.role or t.name }}</h4>
+                <mark class="badge" data-status="{{ 'verified' if t.verified else 'unverified' }}">
+                  {{ 'Verified' if t.verified else 'Unverified' }}
+                </mark>
+              </header>
+
+              <section aria-label="Stats">
+                <ul class="stats">
+                  <li>
+                    <h5>Average Rating</h5>
+                    <p><span aria-hidden="true">&#9733;</span> {{ '%.1f'|format(t.rating) if t.rating is not none else '—' }}</p>
+                  </li>
+                  <li>
+                    <h5>Jobs Completed</h5>
+                    <p>{{ t.jobs_completed or 0 }}</p>
+                  </li>
+                </ul>
+              </section>
+
+              <section aria-labelledby="bio-{{ t.id }}">
+                <h5 id="bio-{{ t.id }}">Bio</h5>
+                <p>{{ t.bio or '—' }}</p>
+              </section>
+
+              <footer>
+                <menu>
+                  <form action="{{ url_for('verify_trader') }}" method="post">
+                    {% if csrf_token %}<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">{% endif %}
+                    <input type="hidden" name="trader_id" value="{{ t.id }}">
+                    <button type="submit" class="btn btn-accent">Verify Trader</button>
+                  </form>
+
+                  <form action="{{ url_for('unverify_trader') }}" method="post">
+                    {% if csrf_token %}<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">{% endif %}
+                    <input type="hidden" name="trader_id" value="{{ t.id }}">
+                    <button type="submit" class="btn btn-danger">Unverify Trader</button>
+                  </form>
+                </menu>
+              </footer>
+            </article>
+          </li>
+          {% else %}
+          <li><p class="muted">No traders found.</p></li>
+          {% endfor %}
+         </ul>
+
+      </section>
+    </section>
+
+    <section aria-labelledby="weights">
+      <header>
+        <h2 id="weights">Match Algorithm Weights</h2>
+        <p>
+          Adjust the weighting factors that determine how tradespeople are matched to client jobs.
+          Higher values increase the importance of that factor in the matching algorithm.
+        </p>
+     </header>
+
+      <article class="card">
+        <form action="" method="post">
+          <fieldset>
+            <legend class="sr-only">Algorithm Weights</legend>
+
+            <label for="distance-weight">Distance Weight</label>
+            <input type="number" id="distance-weight" name="distance_weight" step="0.1" min="0" required>
+
+            <label for="rating-weight">Rating Weight</label>
+            <input type="number" id="rating-weight" name="rating_weight" step="0.1" min="0" required>
+
+            <label for="verification-weight">Verification Weight</label>
+            <input type="number" id="verification-weight" name="verification_weight" step="0.1" min="0" required>
+
+            <label for="availability-weight">Availability Weight</label>
+            <input type="number" id="availability-weight" name="availability_weight" step="0.1" min="0" required>
+
+            <button type="submit" class="btn btn-accent">Update Weights</button>
+          </fieldset>
+        </form>
+      </article>
+    </section>
+
+  <section aria-labelledby="disputes">
+      <header>
+        <h2 id="userDisputes">User Disputes</h2>
+        <form class="filter" action="" method="get">
+          <label for="dispute-status">Status:</label>
+          <select id="dispute-status" name="status">
+            <option value="">All Statuses</option>
+            <option value="open">Open</option>
+            <option value="under_review">Under Review</option>
+            <option value="resolved">Resolved</option>
+            <option value="closed">Closed</option>
+          </select>
+          <button type="submit" class="btn btn-small">Apply</button>
+       </form>
+      </header>
+
+       <nav aria-label="Dispute actions">
+       <button class="btn primary" href="#" id="ctaAddDispute">Add Dispute</button>
+       </nav>
+
+  <ul class="dispute-list">
+    {% for d in disputes %}
+    <li>
+      <article class="card dispute">
+        <header class="rowhead">
+          <h3>{{ d.title }}</h3>
+          <mark class="badge"
+                data-status="{{ d.status }}">
+            {{ d.status|replace('_',' ')|title }}
+          </mark>
+        </header>
+
+        <section aria-label="Parties">
+          <p><strong>Reporter:</strong> {{ d.reporter_name }}</p>
+          <p><strong>Reported:</strong> {{ d.reported_name }}</p>
+        </section>
+
+        <section aria-labelledby="desc-{{ d.id }}">
+          <h4 id="desc-{{ d.id }}" class="muted">Description</h4>
+          <p>{{ d.description }}</p>
+        </section>
+
+        {% if d.resolution_notes %}
+        <section aria-labelledby="res-{{ d.id }}">
+          <h4 id="res-{{ d.id }}" class="muted">Resolution Notes</h4>
+          <p>{{ d.resolution_notes }}</p>
+        </section>
+        {% endif %}
+
+        <footer>
+          <menu>
+            <a class="btn primary" href="{{ url_for('dispute_detail', dispute_id=d.id) }}">Manage Dispute</a>
+
+            <form action="{{ url_for('dispute_delete') }}" method="post">
+              {% if csrf_token %}<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">{% endif %}
+              <input type="hidden" name="dispute_id" value="{{ d.id }}">
+              <button type="submit" class="btn primary"
+                      onclick="return confirm('Remove this dispute?');">
+                Remove
+              </button>
+            </form>
+          </menu>
+        </footer>
+      </article>  
+    </li>
+    {% else %}
+    <li><p class="muted">No disputes found.</p></li>
+    {% endfor %}
+  </ul>
+
+  {# 
+  <article class="card">
+    <form action="{{ url_for('dispute_create') }}" method="post">
+      {% if csrf_token %}<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">{% endif %}
+      <fieldset>
+        <legend>Create Dispute</legend>
+        <label for="title">Title</label>
+        <input id="title" name="title" required>
+        <label for="reporter">Reporter</label>
+        <input id="reporter" name="reporter" required>
+        <label for="reported">Reported</label>
+        <input id="reported" name="reported" required>
+        <label for="description">Description</label>
+        <textarea id="description" name="description" rows="4" required></textarea>
+        <label for="status-new">Status</label>
+        <select id="status-new" name="status">
+          <option value="open">Open</option>
+          <option value="under_review">Under Review</option>
+          <option value="resolved">Resolved</option>
+          <option value="closed">Closed</option>
+        </select>
+        <button type="submit" class="btn btn-accent">Create Dispute</button>
+      </fieldset>
+    </form>
+  </article>
+  #}
+  </section>
+  </main>
+{% endblock %}

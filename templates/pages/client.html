@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% block title %}Trader Dashboard · TRADR{% endblock %}
+{% block content %}
+    
+<article id="postNewJobDialogue" >
+    <h2>Your Jobs Dashboard</h2>
+    <p>
+        Manage your posted jobs, view proposals from skilled tradespeople, and track project progress all in one place.
+    </p>
+    
+    <button href="#" id="ctaPostNewJob" class="btn primary"> + Post a new Job</button>
+<article>
+
+<!-- ================ MY POSTED JOBS ================= -->
+<section id="myJobs" aria-labelledby="myJobsTitle">
+    <header class="jobsHead">
+        <h2 id="myJobsTitle">My Posted Jobs</h2>
+
+        <form id="jobsControls">
+
+        <label for="jobsFilter" class="visually-hidden">Filter by Status</label>
+          <select id="jobsFilter" name="filter">
+          <option value="all" selected>All Statuses</option>
+          <option value="open" >Open</option>
+          <option value="scheduled" >Scheduled</option>
+          <option value="closed">Closed</option>
+          </select>
+        </form>
+    </header>
+
+<!--Empty State -->
+<p id="jobsEmpty" role="status" aria-live="polite"><strong>No jobs Posted yet.</strong> Click "Post a New Job" to add your first job. 
+
+</p>
+
+<!--Jobs Grid (Rendered by JS) -->
+
+<ul id="jobList" class="job-grid" aria-live="polite" aria-busy="false"></ul>
+</section>
+
+<!-- Template card — duplicate and replace content -->
+<li>
+<article class="job-card" aria-labelledby="job-2-title">
+<header class="job-card-head">
+  <h3 id="job-2-title">Kitchen</h3>
+  <span class="status-dot" aria-hidden="true"></span>
+</header>
+
+<p class="job-meta">Bishopton</p>
+<p class="job-desc">Need this fitted as soon as possible.</p>
+
+<dl class="job-specs">
+  <div>
+    <dt>Scheduled Date</dt>
+    <dd>Oct 17, 2025 12:00</dd>
+  </div>
+  <div>
+    <dt>Budget</dt>
+    <dd>£200</dd>
+  </div>
+</dl>
+
+<menu class="job-actions">
+  <button href="#" id="ctaViewProposal" class="btn primary">View Proposals</button>
+  <button href="#" class="btn ghost" id="ctaEditJob">Edit Job</button>
+</menu>
+</article>
+</li>
+</ul>
+</section>
+
+
+{% endblock %}   

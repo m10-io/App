@@ -1,0 +1,59 @@
+<dialog id="editJobDialog" aria-labelledby="editJob-title" aria-describedby="editJob-desc">
+  <form id="editJobForm" method="post" enctype="multipart/form-data">
+    {% if csrf_token %}
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    {% endif %}
+
+    <!-- the job id you’re editing -->
+    <input type="hidden" id="editJobId" name="job_id" value="{{ job_id | default('') }}">
+
+    <header>
+      <h2 id="editJob-title">Edit Job</h2>
+      <p id="editJob-desc" class="muted">
+        Update job details, schedule, budget, and status. Changes are saved for this job only.
+      </p>
+      <button type="button" class="close" aria-label="Close" id="closeEditJobHeader">✕</button>
+    </header>
+
+    <fieldset>
+      <label for="editJobTitle">Job Title</label>
+      <input id="editJobTitle" name="title" type="text" required>
+      <small class="error" id="errEditJobTitle" hidden>Title is required</small>
+
+      <label for="editJobDescription">Description</label>
+      <textarea id="editJobDescription" name="description" rows="4" required></textarea>
+
+      <label for="editJobLocation">Location</label>
+      <input id="editJobLocation" name="location" type="text" required>
+
+      <label for="editJobBudget">Budget (£)</label>
+      <input id="editJobBudget" name="budget" type="number" min="0" step="0.01" inputmode="decimal" required>
+
+      <label for="editJobDate">Scheduled Date</label>
+      <input id="editJobDate" name="scheduled_date" type="date" required>
+
+      <label for="editJobTime">Scheduled Time</label>
+      <input id="editJobTime" name="scheduled_time" type="time">
+
+      <label for="editJobPhoto">Update Photo (optional)</label>
+      <input id="editJobPhoto" name="photo" type="file" accept="image/*">
+
+      <label for="editJobStatus">Status</label>
+      <select id="editJobStatus" name="status" required>
+        <option value="" disabled selected>Select status</option>
+        <option value="draft">Draft</option>
+        <option value="open">Open</option>
+        <option value="in_review">In Review</option>
+        <option value="assigned">Assigned</option>
+        <option value="in_progress">In Progress</option>
+        <option value="completed">Completed</option>
+        <option value="cancelled">Cancelled</option>
+      </select>
+    </fieldset>
+
+    <p class="actions">
+      <button type="button" class="btn ghost" id="cancelEditJob">Cancel</button>
+      <button type="submit" class="btn primary" id="ctaEditJobSave">Save Changes</button>
+    </p>
+  </form>
+</dialog>

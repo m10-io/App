@@ -1,0 +1,48 @@
+<dialog id="postNewJobDialog" aria-labelledby="postNewJobTitle">
+  <form id="postNewJobForm" method="post" enctype="multipart/form-data">
+    {% if csrf_token %}<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">{% endif %}
+
+    <header>
+      <h2 id="postNewJobTitle">Post a New Job</h2>
+      <button type="button" class="close" id="closePostNewJobHeader" aria-label="Close" >×</button>
+    </header>
+
+    <fieldset>
+
+      <label for="jobTitle">Job Title</label><br>
+      <input id="jobTitle" name="title" type="text" required placeholder="e.g., Fix Kitchen Light">
+      <small class="error" id="errTitle" hidden>Title is Required</small>
+
+      <label for="jobDescription">Job Description</label><br>
+      <textarea id="jobDescription" name="description" rows="4" placeholder="Describe the issue or Task" rrequired></textarea>
+
+      <label for="jobCategory">Category</label>
+      <select id="jobCategory" name="category" required>
+        <option value="" selected disabled>Select a category</option>
+        <option>Plumbing</option>
+        <option>Electrical</option>
+        <option>Joinery</option>
+        <option>Roofing</option>
+        <option>Painting &amp; Decorating</option>
+        <option>Other</option>
+      </select>
+
+      <label for="jobBudget">Budget (£)</label>
+      <input id="jobBudget" name="budget" type="number" min="0" step="1" inputmode="numeric" required>
+
+      <label for="jobPostcode">Postcode</label>
+      <input id="jobPostcode" name="postcode" placeholder="PA7 5EN" required>
+
+      <label for="jobDate">Target Date</label>
+      <input id="jobDate" name="date" type="datetime-local" required>
+
+      <label for="jobPhotos">Photos</label>
+      <input id="jobPhotos" name="photos" type="file" accept="image/*" multiple>
+    </fieldset>
+
+    <p class="actions">
+      <button class="btn ghost" type="button" id="cancelPostNewJob">Cancel</button>
+      <button class="btn primary" type="submit">Post job</button>
+    </p>
+  </form>
+</dialog>

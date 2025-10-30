@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}Trader Dashboard · TRADR{% endblock %}
+
+{% block content %}
+  <main>
+    <header>
+      <h1>Payment</h1>
+      <p>Track all transactions, view payment history and manage your earnings</p>
+    </header>
+
+    <section aria-labelledby="filters">
+      <header>
+      <h2>Filter Transactions</h2>
+      <article>
+      </header>
+        <form class="filter" action="" method="get">
+          <fieldset>
+            <legend>Filters</legend>
+
+            <label for="status">Transaction Status</label>
+            <select id="status" name="status">
+              <option value="">All Statuses</option>
+              <option value="paid">Paid</option>
+              <option value="pending">Pending</option>
+              <option value="refunded">Refunded</option>
+              <option value="failed">Failed</option>
+            </select>
+
+            <button type="submit" class="btn primary">Apply</button>
+          </fieldset>
+        </form>
+      </article>
+    </section>
+
+    <section aria-labelledby="history">
+    <h2 id="history">Transaction History</h2>
+
+    <ul>
+      <li>
+        <article>
+          <header>
+            <h3>Paint Living Room</h3>
+            <mark data-status="refunded">Refunded</mark>
+          </header>
+
+          <section aria-label="Amounts">
+            <dl>
+              <dt>Total Amount</dt>   <dd>£125</dd>
+              <dt>Trader Payout</dt>  <dd>£112.5</dd>
+              <dt>Platform Fee</dt>   <dd>£12.5</dd>
+            </dl>
+          </section>
+
+          <footer>
+            <time datetime="2025-10-13">13 Oct 2025</time>
+            <a class="btn" href="#">View Details</a>
+          </footer>
+        </article>
+      </li>
+
+  </main>
+{% endblock %}

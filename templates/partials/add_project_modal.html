@@ -1,0 +1,36 @@
+<dialog id="addProjectDialog" aria-labelledby="addProject-title" aria-describedby="addProject-desc">
+  <form id="addProjectForm" method="post" enctype="multipart/form-data">
+    {% if csrf_token %}
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    {% endif %}
+
+    <header>
+      <h2 id="addProject-title">Add New Project</h2>
+      <p id="addProject-desc" class="muted">
+        Showcase your completed work to attract more clients.
+      </p>
+      <button type="button" class="close" aria-label="Close" id="closeAddProjectHeader"
+      >×</button>
+    </header>
+
+    <fieldset>
+      <label for="projectTitle">Project Title</label>
+      <input id="projectTitle" name="title" type="text" required>
+      <small class="error" id="errProjectTitle" hidden>First Name is Required</small>
+
+      <label for="projectDescription">Description</label>
+      <textarea id="projectDescription" name="description" rows="4" required></textarea>
+
+      <label for="projectPhoto">Project Photo</label>
+      <input id="projectPhoto" name="photo" type="file" accept="image/*" required>
+
+      <label for="completionDate">Completion Date</label>
+      <input id="completionDate" name="completion_date" type="date" required>
+    </fieldset>
+
+    <p class="actions">
+      <button type="button" class="btn ghost" id="cancelAddProject">Cancel</button>
+      <button type="submit" class="btn primary" id="ctaAddProjectFinal">Add Project</button>
+    </p>
+  </form>
+</dialog>
